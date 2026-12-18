@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Rahul Agarwal — Full Stack Engineer</title>
+  <script>
+    (() => {
+      let theme;
+      try {
+        theme = localStorage.getItem('rahul-profile-theme');
+      } catch {
+        // Storage may be blocked when this page is opened from a local file.
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <header class="card-header">
+        <div class="avatar" aria-hidden="true">RA</div>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2.5 12h2m15 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19.2 15.4A8.2 8.2 0 0 1 8.6 4.8 8.5 8.5 0 1 0 19.2 15.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="identity">
+        <p class="role">Full Stack Engineer</p>
+        <h1 id="profile-name">Rahul Agarwal</h1>
+        <p class="location"><span class="location-dot" aria-hidden="true"></span>Ahmedabad, India <span aria-hidden="true">·</span> Remote</p>
+      </div>
+
+      <p class="bio">Sole engineer on three production multi-tenant B2B platforms: payments, role hierarchies, reporting and self-managed AWS.</p>
+
+      <section class="skills-section" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <ul class="skills-list">
+          <li>Node.js &amp; Express</li>
+          <li>MongoDB</li>
+          <li>AWS</li>
+        </ul>
+      </section>
+
+      <nav class="profile-links" aria-label="Profile links">
+        <a href="https://www.linkedin.com/in/rahul-agarwal12" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span><span class="external-icon" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/imRahulAgarwal" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span><span class="external-icon" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://rahulcoder.in" target="_blank" rel="noopener noreferrer">
+          <span>Portfolio</span><span class="external-icon" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="contact-section" aria-label="Contact actions">
+        <a class="email-link" href="mailto:imagarwal05@gmail.com">imagarwal05@gmail.com</a>
+        <div class="contact-actions">
+          <button class="button button-secondary" type="button" data-action="copy-email">Copy email</button>
+          <button class="button button-primary" type="button" data-action="save-contact">Save contact</button>
+        </div>
+      </div>
+
+      <p class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+    </article>
+  </main>
+</body>
+</html>
